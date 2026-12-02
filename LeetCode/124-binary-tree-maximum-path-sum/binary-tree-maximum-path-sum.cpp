@@ -12,12 +12,12 @@
 class Solution {
 public:
     int maxPathSum(TreeNode* root) {
-        int maxi = INT_MIN;
+        int maxi = INT_MIN;    //  INT_MIN taken so that it doesn't fail for the negative test cases
         maxPathDown(root,maxi);
         return maxi;
     }
 
-    int maxPathDown(TreeNode* node, int &maxi){
+    int maxPathDown(TreeNode* node, int &maxi){         // pass memory by reference
         if(node == NULL) return 0;
         int left = max(0,maxPathDown(node->left,maxi));
         int right = max(0,maxPathDown(node->right,maxi));

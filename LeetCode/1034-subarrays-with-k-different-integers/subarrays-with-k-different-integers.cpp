@@ -4,7 +4,7 @@ public:
         int l = 0, r = 0;
         int n = nums.size();
         int cnt = 0;
-        map<int,int> mpp;
+        unordered_map<int,int> mpp;
         while(r < n){
             mpp[nums[r]]++;
             while(mpp.size() > k){
